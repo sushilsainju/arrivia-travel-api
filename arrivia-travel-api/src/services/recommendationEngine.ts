@@ -41,7 +41,7 @@ function buildReason(
   tier: LoyaltyTier,
   confidence: Confidence
 ): string {
-  const readableType = offerType.replace("_", " ");
+  const readableType = offerType.replaceAll("_", " ");
   if (confidence === "high") {
     return `You've traveled to ${destination} before — we think you'd enjoy another ${readableType} there.`;
   }

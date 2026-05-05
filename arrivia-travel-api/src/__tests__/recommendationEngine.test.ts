@@ -6,6 +6,7 @@ const silverMember: Member = {
   loyaltyTier: "Silver",
   travelHistory: [
     { destination: "Las Vegas", offerType: "flight_domestic", date: "2025-12-01" },
+    { destination: "Miami", offerType: "hotel", date: "2025-11-01" },
   ],
   partnerId: "test-partner",
 };
@@ -92,6 +93,15 @@ describe("recommendationEngine.generate", () => {
       // Silver member flew domestic to Las Vegas; Chicago is a different destination with same offerType
       const match = results.find(
         (r) => r.destination === "Chicago" && r.offerType === "flight_domestic"
+      );
+      expect(match?.confidence).toBe("medium");
+    });
+
+    it("assigns medium confidence when destination matches history but offerType does not", () => {
+      // Silver member stayed at a hotel in Miami; a domestic flight to Miami should be medium (destination match, different type)
+      const results = generate(silverMember, openConfig);
+      const match = results.find(
+        (r) => r.destination === "Miami" && r.offerType === "flight_domestic"
       );
       expect(match?.confidence).toBe("medium");
     });
