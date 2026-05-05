@@ -1,10 +1,12 @@
 import type { PartnerConfig } from "../types/index.js";
 import { MOCK_PARTNER_CONFIGS } from "../mocks/partnerConfig.js";
 
-const DEFAULT_CONFIG = {
+import type { OfferType } from "../types/index.js";
+
+const DEFAULT_CONFIG: { maxRecommendations: null; excludedOfferTypes: OfferType[] } = {
   maxRecommendations: null,
   excludedOfferTypes: [],
-} as const;
+};
 
 export function getConfig(partnerId: string): PartnerConfig {
   const config = MOCK_PARTNER_CONFIGS[partnerId];
