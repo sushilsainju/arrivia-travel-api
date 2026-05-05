@@ -18,5 +18,5 @@ export function getConfig(partnerId: string): PartnerConfig {
     );
     return { partnerId, ...DEFAULT_CONFIG };
   }
-  return config;
+  return { ...config };
 }

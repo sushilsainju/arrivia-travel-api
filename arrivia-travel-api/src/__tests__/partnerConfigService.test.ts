@@ -9,6 +9,7 @@ describe("partnerConfigService.getConfig", () => {
   });
 
   it("returns safe defaults for an unknown partner instead of throwing", () => {
+    expect(() => getConfig("unknown-partner")).not.toThrow();
     const config = getConfig("unknown-partner");
     expect(config.partnerId).toBe("unknown-partner");
     expect(config.maxRecommendations).toBeNull();
