@@ -18,15 +18,17 @@ server.tool(
       .describe("The member's unique identifier (e.g. 'member-silver-1')"),
   },
   async ({ memberId }) => {
-    const result = handleGetRecommendations({ memberId });
-    return {
-      content: [
-        {
-          type: "text",
-          text: JSON.stringify(result, null, 2),
-        },
-      ],
-    };
+    try {
+      const result = handleGetRecommendations({ memberId });
+      return {
+        content: [{ type: "text", text: JSON.stringify(result) }],
+      };
+    } catch (err) {
+      return {
+        content: [{ type: "text", text: JSON.stringify({ error: String(err) }) }],
+        isError: true,
+      };
+    }
   }
 );
 
@@ -43,6 +45,12 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(JSON.stringify({ level: "fatal", message: String(err) }));
+  console.error(
+    JSON.stringify({
+      level: "fatal",
+      message: err instanceof Error ? err.message : String(err),
+      stack: err instanceof Error ? err.stack : undefined,
+    })
+  );
   process.exit(1);
 });
